@@ -18,8 +18,10 @@ When `0x123456789ABCDEF0` is loaded into `RAX`:
 2. Writing `0x1122` to `AX` changes only the lowest 16 bits (`RAX` becomes `0x123456789ABC1122`).
 3. Writing `0xAABBCCDD` to `EAX` updates the lower 32 bits **and automatically clears (zero-extends) the upper 32 bits** of `RAX`, resulting in `0x00000000AABBCCDD`. This is a design rule of the x86-64 architecture to prevent partial-register stalls and simplify 64-bit execution.
 
-> *(Insert screenshots from Block 1 Task 2 here, e.g., `![Task 2](docs/screenshots/...)`)*
-
+> ![Addressing Direct](<docs/Screenshot 2026-12-23 195341.png>)
+  ![Addressing Direct](<docs/Screenshot 2026-12-23 195359.png>)
+> ![Addressing Direct](<docs/Screenshot 2026-12-23 195433.png>)
+> 
 ### Special-Purpose Registers
 - **RIP (Instruction Pointer):** Stores the memory address of the next instruction to execute. As observed in SASM, it advances sequentially after each instruction (e.g., `0x4015a2` -> `0x4015aa` -> `0x4015ae`).
 - **RFLAGS / EFLAGS:** Stores processor status flags updated by arithmetic/logical instructions.
@@ -46,7 +48,9 @@ Effective address formula: `base + (index * scale) + displacement`
    - `numbers[2]` via `[rbx + 16]` -> `30`
    - `numbers[4]` via `[rbx + 32]` -> `50` (`0x32`)
 
-> *(Insert screenshots from Block 2 here)*
+>![Addressing Direct](<docs/Screenshot 2026-12-23 200937.png>)
+>![Addressing Direct](<docs/Screenshot 2026-12-23 200953.png>)
+>![Addressing Direct](<docs/Screenshot 2026-12-23 201033.png>)
 
 ## D. Processor Flags
 
@@ -64,7 +68,9 @@ Effective address formula: `base + (index * scale) + displacement`
 **Signed Overflow vs Unsigned Carry:**
 `CF` tracks errors in **unsigned** arithmetic (e.g., `3 - 5` borrows below 0), while `OF` tracks errors in **signed** arithmetic (e.g., adding `1` to signed 8-bit max `127` flips the sign bit to `-128` / `0x80`, without producing a carry out of bit 7).
 
-> *(Insert your 3 screenshots with `eflags` visible here)*
+> ![Addressing Direct](<docs/Screenshot 2026-12-23 202146.png>)
+> ![Addressing Direct](<docs/Screenshot 2026-12-23 202204.png>)
+> ![Addressing Direct](<docs/Screenshot 2026-12-23 202219.png>)
 
 ## E. Bitwise Operations
 Using `bit_a = 0x3C` (`0011 1100`) and `bit_b = 0x0F` (`0000 1111`) with 8-bit register `AL`:
@@ -81,7 +87,13 @@ Using `bit_a = 0x3C` (`0011 1100`) and `bit_b = 0x0F` (`0000 1111`) with 8-bit r
 - **XOR** sets a bit where the two operands differ.
 - **NOT** inverts every bit and **does not modify processor flags** because it is a simple one's-complement operation rather than an arithmetic comparison.
 
-> *(Insert your 4 screenshots from Block 4 here)*
+> ![Addressing Direct](<docs/Screenshot 2026-12-23 201119.png>)
+> ![Addressing Direct](<docs/Screenshot 2026-12-23 201155.png>)
+> ![Addressing Direct](<docs/Screenshot 2026-12-23 201214.png>)
+> ![Addressing Direct](<docs/Screenshot 2026-12-23 201345.png>)
+> ![Addressing Direct](<docs/Screenshot 2026-12-23 201358.png>)
+> ![Addressing Direct](<docs/Screenshot 2026-12-23 201410.png>)
+> ![Addressing Direct](<docs/Screenshot 2026-12-23 201423.png>)
 
 ## F. Instructions to Compile and Run
 1. Install **SASM** (SimpleASM) configured for **NASM** and **x64** mode.
